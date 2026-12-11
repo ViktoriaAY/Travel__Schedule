@@ -3,6 +3,18 @@ import WebKit
 
 struct SettingsView: View {
     @ObservedObject var viewModel: SettingsViewModel
+    @Environment(\.colorScheme) private var systemColorScheme
+    
+    private var isDarkModeBinding: Binding<Bool> {
+        Binding(
+            get: {
+                viewModel.userSelectedDarkMode ?? (systemColorScheme == .dark)
+            },
+            set: { newValue in
+                viewModel.userSelectedDarkMode = newValue
+            }
+        )
+    }
     
     var body: some View {
         NavigationStack {
@@ -14,13 +26,13 @@ struct SettingsView: View {
                     
                     Spacer()
                     
-                    Toggle("", isOn: $viewModel.isDarkMode)
+                    Toggle("", isOn: isDarkModeBinding)
                         .labelsHidden()
                         .tint(Color.ypBlue)
                 }
                 .padding(.horizontal, 16)
                 .frame(height: 60)
-    
+                
                 Button {
                     viewModel.isShowingUserAgreement = true
                 } label: {
@@ -58,6 +70,8 @@ struct SettingsView: View {
             }
             .padding(.top, 24)
             .background(Color.ypWhite)
+            .networkErrorOverlay(viewModel.networkError)
+            .loadingOverlay(viewModel.isLoading)
             .navigationDestination(isPresented: $viewModel.isShowingUserAgreement) {
                 UserAgreementView(url: viewModel.agreementURL)
                     .toolbar(.hidden, for: .tabBar)

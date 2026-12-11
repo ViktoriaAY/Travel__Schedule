@@ -14,7 +14,8 @@ struct FiltersView: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             Color.ypWhite.ignoresSafeArea()
-            
+            .networkErrorOverlay(viewModel.networkError)
+            .loadingOverlay(viewModel.isLoading)
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Время отправления")

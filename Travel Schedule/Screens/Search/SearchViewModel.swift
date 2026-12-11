@@ -6,6 +6,8 @@ final class SearchViewModel: ObservableObject {
     // MARK: - Published Properties
     @Published var fromText: String = ""
     @Published var toText: String = ""
+    @Published var networkError: NetworkErrorType? = nil
+    @Published var isLoading: Bool = false
     @Published var stories: [StoryModel] = []
     @Published var selectedStoryIndex: Int?
     @Published var isSelectingFromCity: Bool = false

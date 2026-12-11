@@ -5,6 +5,8 @@ final class StationSelectionViewModel: ObservableObject {
     
     // MARK: - Published Properties
     @Published var searchText: String = ""
+    @Published var networkError: NetworkErrorType? = nil
+    @Published var isLoading: Bool = false
     @Published private(set) var filteredStations: [StationModel] = []
     
     let city: CityModel

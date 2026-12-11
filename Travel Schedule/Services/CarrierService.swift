@@ -8,15 +8,7 @@ protocol CarrierServiceProtocol {
     func getCarrierInfo(code: String) async throws -> CarrierResponse
 }
 
-final class CarrierService: CarrierServiceProtocol {
-    private let client: Client
-    private let apikey: String
-    
-    init(client: Client, apikey: String) {
-        self.client = client
-        self.apikey = apikey
-    }
-    
+final class CarrierService: APIService, CarrierServiceProtocol {
     func getCarrierInfo(code: String) async throws -> CarrierResponse {
         let response = try await client.getCarrierInfo(
             query: .init(
