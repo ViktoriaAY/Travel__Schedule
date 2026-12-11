@@ -17,6 +17,8 @@ struct SearchView: View {
             }
             .padding(.top, 24)
             .background(Color.ypWhite)
+            .networkErrorOverlay(viewModel.networkError)
+            .loadingOverlay(viewModel.isLoading)
             .animation(.easeInOut(duration: 0.2), value: viewModel.isSearchButtonVisible)
             .navigationDestination(isPresented: $viewModel.isSelectingFromCity) {
                 CitySelectionView { selectedLocation in
