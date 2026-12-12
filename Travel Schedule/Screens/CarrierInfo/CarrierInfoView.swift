@@ -33,6 +33,8 @@ struct CarrierInfoView: View {
             .padding(.horizontal, 16)
         }
         .background(Color.ypWhite)
+        .networkErrorOverlay(viewModel.networkError)
+        .loadingOverlay(viewModel.isLoading)
         .navigationTitle("Информация о перевозчике")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)

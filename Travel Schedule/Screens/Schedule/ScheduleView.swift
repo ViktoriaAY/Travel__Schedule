@@ -11,7 +11,8 @@ struct ScheduleView: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             Color.ypWhite.ignoresSafeArea()
-            
+                .networkErrorOverlay(viewModel.networkError)
+                .loadingOverlay(viewModel.isLoading)
             VStack(alignment: .leading, spacing: 16) {
                 Text(viewModel.routeHeaderTitle)
                     .font(.system(size: 24, weight: .bold))

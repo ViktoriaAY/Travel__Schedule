@@ -8,15 +8,7 @@ protocol SearchRoutesServiceProtocol {
     func getScheduleBetweenStations(from: String, to: String, date: String?) async throws -> Segments
 }
 
-final class SearchRoutesService: SearchRoutesServiceProtocol {
-    private let client: Client
-    private let apikey: String
-    
-    init(client: Client, apikey: String) {
-        self.client = client
-        self.apikey = apikey
-    }
-    
+final class SearchRoutesService: APIService, SearchRoutesServiceProtocol {
     func getScheduleBetweenStations(from: String, to: String, date: String? = nil) async throws -> Segments {
         let response = try await client.getSchedualBetweenStations(
             query: .init(

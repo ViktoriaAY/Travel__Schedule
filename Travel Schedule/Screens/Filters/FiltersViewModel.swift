@@ -6,6 +6,8 @@ final class FiltersViewModel: ObservableObject {
     // MARK: - Published Properties
     @Published var selectedTimes: Set<DepartureTimePeriod>
     @Published var showTransfers: TransferOption?
+    @Published var networkError: NetworkErrorType? = nil
+    @Published var isLoading: Bool = false
     
     var isApplyButtonVisible: Bool {
         !selectedTimes.isEmpty || showTransfers != nil

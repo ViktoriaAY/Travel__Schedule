@@ -6,6 +6,8 @@ final class ScheduleViewModel: ObservableObject {
     // MARK: - Published Properties
     @Published private(set) var routes: [RouteModel] = []
     @Published var selectedRoute: RouteModel?
+    @Published var networkError: NetworkErrorType? = nil
+    @Published var isLoading: Bool = false
     @Published var isShowingFilters: Bool = false
     @Published var filterState = RouteFilterState()
     var hasActiveFilters: Bool {

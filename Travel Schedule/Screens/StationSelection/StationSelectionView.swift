@@ -40,6 +40,8 @@ struct StationSelectionView: View {
             }
         }
         .background(Color.ypWhite)
+        .networkErrorOverlay(viewModel.networkError)
+        .loadingOverlay(viewModel.isLoading)
         .navigationTitle("Выбор станции")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)

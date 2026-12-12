@@ -33,6 +33,8 @@ struct CitySelectionView: View {
             }
         }
         .background(Color.ypWhite)
+        .networkErrorOverlay(viewModel.networkError)
+        .loadingOverlay(viewModel.isLoading)
         .navigationTitle("Выбор города")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)

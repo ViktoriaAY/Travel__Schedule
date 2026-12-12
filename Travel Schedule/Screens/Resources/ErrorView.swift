@@ -64,3 +64,26 @@ extension Error {
         return .serverError
     }
 }
+
+extension View {
+    func networkErrorOverlay(_ error: NetworkErrorType?) -> some View {
+        ZStack {
+            self
+            if let error {
+                ErrorView(type: error)
+            }
+        }
+    }
+    
+    func loadingOverlay(_ isLoading: Bool) -> some View {
+            ZStack {
+                self
+                if isLoading {
+                    Color.ypWhite.opacity(0.6)
+                        .ignoresSafeArea()
+                    ProgressView()
+                        .tint(Color.ypBlack)
+                }
+            }
+        }
+}
