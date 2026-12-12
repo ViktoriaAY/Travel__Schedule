@@ -3,18 +3,6 @@ import WebKit
 
 struct SettingsView: View {
     @ObservedObject var viewModel: SettingsViewModel
-    @Environment(\.colorScheme) private var systemColorScheme
-    
-    private var isDarkModeBinding: Binding<Bool> {
-        Binding(
-            get: {
-                viewModel.userSelectedDarkMode ?? (systemColorScheme == .dark)
-            },
-            set: { newValue in
-                viewModel.userSelectedDarkMode = newValue
-            }
-        )
-    }
     
     var body: some View {
         NavigationStack {
@@ -26,7 +14,7 @@ struct SettingsView: View {
                     
                     Spacer()
                     
-                    Toggle("", isOn: isDarkModeBinding)
+                    Toggle("", isOn: $viewModel.isDarkMode)
                         .labelsHidden()
                         .tint(Color.ypBlue)
                 }
@@ -43,7 +31,7 @@ struct SettingsView: View {
                         
                         Spacer()
                         
-                        Image(systemName: "chevron.right")
+                        Image(systemImage: .chevronRight)
                             .font(.system(size: 17, weight: .semibold))
                             .foregroundStyle(Color.ypBlack)
                     }
@@ -111,7 +99,7 @@ struct UserAgreementView: View {
                 Button {
                     dismiss()
                 } label: {
-                    Image(systemName: "chevron.left")
+                    Image(systemImage: .chevronLeft)
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(Color.ypBlack)
                 }

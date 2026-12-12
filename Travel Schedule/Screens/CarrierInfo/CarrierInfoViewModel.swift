@@ -5,7 +5,7 @@ final class CarrierInfoViewModel: ObservableObject {
     
     // MARK: - Published Properties
     @Published private(set) var carrier: CarrierModel
-    @Published var networkError: NetworkErrorType? = nil
+    @Published var networkError: NetworkErrorType?
     @Published var isLoading: Bool = false
     
     var emailURL: URL? {

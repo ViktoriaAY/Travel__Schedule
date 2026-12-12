@@ -50,7 +50,7 @@ struct StationSelectionView: View {
                 Button {
                     dismiss()
                 } label: {
-                    Image(systemName: "chevron.left")
+                    Image(systemImage: .chevronLeft)
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(Color.ypBlack)
                 }
@@ -61,7 +61,7 @@ struct StationSelectionView: View {
     // MARK: - Subviews
     private var searchBar: some View {
         HStack(spacing: 8) {
-            Image(systemName: "magnifyingglass")
+            Image(systemImage: .magnifyingGlass)
                 .foregroundStyle(viewModel.searchText.isEmpty ? Color.ypGray : Color.ypBlack)
             
             TextField("Введите запрос", text: $viewModel.searchText)
@@ -73,7 +73,7 @@ struct StationSelectionView: View {
                 Button {
                     viewModel.searchText = ""
                 } label: {
-                    Image(systemName: "xmark.circle.fill")
+                    Image(systemImage: .clearText)
                         .foregroundStyle(Color.ypGray)
                 }
             }

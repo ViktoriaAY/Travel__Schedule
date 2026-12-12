@@ -104,7 +104,7 @@ struct SearchView: View {
             Button {
                 viewModel.swapCities()
             } label: {
-                Image(systemName: "arrow.2.squarepath")
+                Image(systemImage: .swapArrows)
                     .font(.system(size: 18, weight: .medium))
                     .foregroundStyle(Color.ypBlue)
                     .frame(width: 36, height: 36)

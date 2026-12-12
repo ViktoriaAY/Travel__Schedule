@@ -14,8 +14,7 @@ struct FiltersView: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             Color.ypWhite.ignoresSafeArea()
-            .networkErrorOverlay(viewModel.networkError)
-            .loadingOverlay(viewModel.isLoading)
+            
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("Время отправления")
@@ -78,6 +77,8 @@ struct FiltersView: View {
                 .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
         }
+        .networkErrorOverlay(viewModel.networkError)
+        .loadingOverlay(viewModel.isLoading)
         .animation(.easeInOut(duration: 0.2), value: viewModel.isApplyButtonVisible)
         .navigationBarBackButtonHidden(true)
         .toolbar {
@@ -85,7 +86,7 @@ struct FiltersView: View {
                 Button {
                     dismiss()
                 } label: {
-                    Image(systemName: "chevron.left")
+                    Image(systemImage: .chevronLeft)
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(Color.ypBlack)
                 }
@@ -116,7 +117,7 @@ struct CheckboxRowView: View {
                     .frame(width: 24, height: 24)
                 
                 if isSelected {
-                    Image(systemName: "checkmark")
+                    Image(systemImage: .checkmark)
                         .font(.system(size: 13, weight: .bold))
                         .foregroundStyle(Color.ypWhite)
                 }
