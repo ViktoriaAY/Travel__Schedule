@@ -81,7 +81,7 @@ struct StoriesView: View {
                         Button {
                             viewModel.closeStories()
                         } label: {
-                            Image(systemName: "xmark")
+                            Image(systemImage: .close)
                                 .font(.system(size: 14, weight: .bold))
                                 .foregroundStyle(Color.ypWhiteUniversal)
                                 .frame(width: 30, height: 30)

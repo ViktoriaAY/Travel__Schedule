@@ -76,14 +76,14 @@ extension View {
     }
     
     func loadingOverlay(_ isLoading: Bool) -> some View {
-            ZStack {
-                self
-                if isLoading {
-                    Color.ypWhite.opacity(0.6)
-                        .ignoresSafeArea()
-                    ProgressView()
-                        .tint(Color.ypBlack)
-                }
+        ZStack {
+            self
+            if isLoading {
+                Color.ypWhite.opacity(0.6)
+                    .ignoresSafeArea()
+                ProgressView()
+                    .tint(Color.ypBlack)
             }
         }
+    }
 }

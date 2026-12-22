@@ -11,8 +11,7 @@ struct ScheduleView: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             Color.ypWhite.ignoresSafeArea()
-                .networkErrorOverlay(viewModel.networkError)
-                .loadingOverlay(viewModel.isLoading)
+            
             VStack(alignment: .leading, spacing: 16) {
                 Text(viewModel.routeHeaderTitle)
                     .font(.system(size: 24, weight: .bold))
@@ -66,13 +65,15 @@ struct ScheduleView: View {
             .padding(.horizontal, 16)
             .padding(.bottom, 24)
         }
+        .networkErrorOverlay(viewModel.networkError)
+        .loadingOverlay(viewModel.isLoading)
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 Button {
                     dismiss()
                 } label: {
-                    Image(systemName: "chevron.left")
+                    Image(systemImage: .chevronLeft)
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(Color.ypBlack)
                 }
@@ -105,7 +106,7 @@ struct RouteCardView: View {
                             .scaledToFit()
                             .padding(4)
                     } else {
-                        Image(systemName: "tram.fill")
+                        Image(systemImage: .tramFill)
                             .foregroundStyle(Color.ypBlue)
                     }
                 }

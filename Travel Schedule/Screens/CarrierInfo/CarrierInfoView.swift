@@ -43,7 +43,7 @@ struct CarrierInfoView: View {
                 Button {
                     dismiss()
                 } label: {
-                    Image(systemName: "chevron.left")
+                    Image(systemImage: .chevronLeft)
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(Color.ypBlack)
                 }
@@ -63,7 +63,7 @@ struct CarrierInfoView: View {
                     .scaledToFit()
                     .frame(height: 104)
             } else {
-                Image(systemName: "tram.fill")
+                Image(systemImage: .tramFill)
                     .resizable()
                     .scaledToFit()
                     .frame(height: 64)
