@@ -1,6 +1,7 @@
 import Foundation
 import Combine
 
+@MainActor
 final class FiltersViewModel: ObservableObject {
     
     // MARK: - Published Properties

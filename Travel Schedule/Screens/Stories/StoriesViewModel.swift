@@ -1,6 +1,7 @@
 import Foundation
-import Combine
+@preconcurrency import Combine
 
+@MainActor
 final class StoriesViewModel: ObservableObject {
     
     // MARK: - Published Properties
@@ -21,7 +22,7 @@ final class StoriesViewModel: ObservableObject {
     // MARK: - Private Properties
     private let slideDuration: TimeInterval = 5.0
     private let timerInterval: TimeInterval = 0.05
-    private var timerCancellable: AnyCancellable?
+    nonisolated(unsafe) private var timerCancellable: AnyCancellable?
     
     // MARK: - Init
     init(stories: [StoryModel], initialStoryIndex: Int) {

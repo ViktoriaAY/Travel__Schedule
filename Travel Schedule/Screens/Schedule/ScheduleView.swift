@@ -4,8 +4,15 @@ struct ScheduleView: View {
     @StateObject private var viewModel: ScheduleViewModel
     @Environment(\.dismiss) private var dismiss
     
-    init(fromTitle: String, toTitle: String) {
-        _viewModel = StateObject(wrappedValue: ScheduleViewModel(fromTitle: fromTitle, toTitle: toTitle))
+    init(fromTitle: String, toTitle: String, fromCode: String, toCode: String) {
+        _viewModel = StateObject(
+            wrappedValue: ScheduleViewModel(
+                fromTitle: fromTitle,
+                toTitle: toTitle,
+                fromCode: fromCode,
+                toCode: toCode
+            )
+        )
     }
     
     var body: some View {
@@ -19,7 +26,7 @@ struct ScheduleView: View {
                     .padding(.horizontal, 16)
                     .padding(.top, 16)
                 
-                if viewModel.routes.isEmpty {
+                if !viewModel.isLoading && viewModel.routes.isEmpty {
                     Spacer()
                     Text("Вариантов нет")
                         .font(.system(size: 24, weight: .bold))
@@ -67,6 +74,9 @@ struct ScheduleView: View {
         }
         .networkErrorOverlay(viewModel.networkError)
         .loadingOverlay(viewModel.isLoading)
+        .task {
+            await viewModel.loadRoutes()
+        }
         .navigationBarBackButtonHidden(true)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
@@ -100,7 +110,19 @@ struct RouteCardView: View {
                     RoundedRectangle(cornerRadius: 12)
                         .fill(Color.ypWhiteUniversal)
                     
-                    if UIImage(named: route.carrier.logoName) != nil {
+                    if let logoURL = route.carrier.logoURL {
+                        AsyncImage(url: logoURL) { phase in
+                            if let image = phase.image {
+                                image
+                                    .resizable()
+                                    .scaledToFit()
+                                    .padding(4)
+                            } else {
+                                Image(systemImage: .tramFill)
+                                    .foregroundStyle(Color.ypBlue)
+                            }
+                        }
+                    } else if UIImage(named: route.carrier.logoName) != nil {
                         Image(route.carrier.logoName)
                             .resizable()
                             .scaledToFit()

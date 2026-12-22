@@ -4,9 +4,9 @@ struct StationSelectionView: View {
     @StateObject private var viewModel: StationSelectionViewModel
     @Environment(\.dismiss) private var dismiss
     
-    let onSelectStation: (String) -> Void
+    let onSelectStation: (StationModel) -> Void
     
-    init(city: CityModel, onSelectStation: @escaping (String) -> Void) {
+    init(city: CityModel, onSelectStation: @escaping (StationModel) -> Void) {
         _viewModel = StateObject(wrappedValue: StationSelectionViewModel(city: city))
         self.onSelectStation = onSelectStation
     }
@@ -28,8 +28,7 @@ struct StationSelectionView: View {
                     LazyVStack(spacing: 0) {
                         ForEach(viewModel.filteredStations) { station in
                             Button {
-                                let formattedResult = "\(viewModel.city.title) (\(station.title))"
-                                onSelectStation(formattedResult)
+                                onSelectStation(station)
                             } label: {
                                 CityRowView(title: station.title)
                             }

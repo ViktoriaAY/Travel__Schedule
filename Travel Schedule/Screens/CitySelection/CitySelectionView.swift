@@ -3,7 +3,7 @@ import SwiftUI
 struct CitySelectionView: View {
     @StateObject private var viewModel = CitySelectionViewModel()
     @Environment(\.dismiss) private var dismiss
-    let onSelectLocation: (String) -> Void
+    let onSelectLocation: (String, StationModel) -> Void
     
     var body: some View {
         VStack(spacing: 16) {
@@ -11,7 +11,7 @@ struct CitySelectionView: View {
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
             
-            if viewModel.filteredCities.isEmpty {
+            if !viewModel.isLoading && viewModel.filteredCities.isEmpty {
                 Spacer()
                 Text("Город не найден")
                     .font(.system(size: 24, weight: .bold))
@@ -35,6 +35,9 @@ struct CitySelectionView: View {
         .background(Color.ypWhite)
         .networkErrorOverlay(viewModel.networkError)
         .loadingOverlay(viewModel.isLoading)
+        .task {
+            await viewModel.loadCities()
+        }
         .navigationTitle("Выбор города")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
@@ -50,8 +53,8 @@ struct CitySelectionView: View {
             }
         }
         .navigationDestination(item: $viewModel.selectedCity) { city in
-            StationSelectionView(city: city) { fullLocation in
-                onSelectLocation(fullLocation)
+            StationSelectionView(city: city) { station in
+                onSelectLocation(city.title, station)
             }
         }
     }

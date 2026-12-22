@@ -1,6 +1,7 @@
 import SwiftUI
 import Combine
 
+@MainActor
 final class SettingsViewModel: ObservableObject {
     @Published var isDarkMode: Bool {
         didSet {
