@@ -1,13 +1,13 @@
 import Foundation
 
-struct StorySlideModel: Identifiable, Hashable {
+struct StorySlideModel: Identifiable, Hashable, Sendable {
     let id = UUID()
     let imageName: String
     let title: String
     let description: String
 }
 
-struct StoryModel: Identifiable, Hashable {
+struct StoryModel: Identifiable, Hashable, Sendable {
     let id = UUID()
     let previewImageName: String
     let previewTitle: String

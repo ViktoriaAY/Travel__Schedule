@@ -21,25 +21,27 @@ struct SearchView: View {
             .loadingOverlay(viewModel.isLoading)
             .animation(.easeInOut(duration: 0.2), value: viewModel.isSearchButtonVisible)
             .navigationDestination(isPresented: $viewModel.isSelectingFromCity) {
-                CitySelectionView { selectedLocation in
-                    viewModel.fromText = selectedLocation
-                    viewModel.isSelectingFromCity = false
+                CitySelectionView { cityTitle, station in
+                    viewModel.selectFromLocation(cityTitle: cityTitle, station: station)
                 }
                 .toolbar(.hidden, for: .tabBar)
             }
             .navigationDestination(isPresented: $viewModel.isSelectingToCity) {
-                CitySelectionView { selectedLocation in
-                    viewModel.toText = selectedLocation
-                    viewModel.isSelectingToCity = false
+                CitySelectionView { cityTitle, station in
+                    viewModel.selectToLocation(cityTitle: cityTitle, station: station)
                 }
                 .toolbar(.hidden, for: .tabBar)
             }
             .navigationDestination(isPresented: $viewModel.isShowingSchedule) {
-                ScheduleView(
-                    fromTitle: viewModel.fromText,
-                    toTitle: viewModel.toText
-                )
-                .toolbar(.hidden, for: .tabBar)
+                if let fromStation = viewModel.fromStation, let toStation = viewModel.toStation {
+                    ScheduleView(
+                        fromTitle: viewModel.fromText,
+                        toTitle: viewModel.toText,
+                        fromCode: fromStation.code,
+                        toCode: toStation.code
+                    )
+                    .toolbar(.hidden, for: .tabBar)
+                }
             }
             .fullScreenCover(isPresented: Binding(
                 get: { viewModel.selectedStoryIndex != nil },

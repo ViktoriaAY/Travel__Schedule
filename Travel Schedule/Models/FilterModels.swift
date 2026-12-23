@@ -1,6 +1,6 @@
 import Foundation
 
-enum DepartureTimePeriod: String, CaseIterable, Identifiable, Hashable {
+enum DepartureTimePeriod: String, CaseIterable, Identifiable, Hashable, Sendable {
     case morning = "Утро 06:00 - 12:00"
     case afternoon = "День 12:00 - 18:00"
     case evening = "Вечер 18:00 - 00:00"
@@ -25,14 +25,14 @@ enum DepartureTimePeriod: String, CaseIterable, Identifiable, Hashable {
     }
 }
 
-enum TransferOption: String, CaseIterable, Identifiable, Hashable {
+enum TransferOption: String, CaseIterable, Identifiable, Hashable, Sendable {
     case yes = "Да"
     case no = "Нет"
     
     var id: String { rawValue }
 }
 
-struct RouteFilterState: Equatable {
+struct RouteFilterState: Equatable, Sendable {
     var selectedTimes: Set<DepartureTimePeriod> = []
     var showTransfers: TransferOption? = nil
     

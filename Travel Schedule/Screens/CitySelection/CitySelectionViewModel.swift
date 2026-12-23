@@ -1,50 +1,32 @@
 import Foundation
 import Combine
 
+@MainActor
 final class CitySelectionViewModel: ObservableObject {
-    
-    // MARK: - Published Properties
     @Published var searchText: String = ""
+    @Published var cities: [CityModel] = []
+    @Published var selectedCity: CityModel?
     @Published var networkError: NetworkErrorType?
     @Published var isLoading: Bool = false
-    @Published private(set) var filteredCities: [CityModel] = []
-    @Published var selectedCity: CityModel?
     
-    // MARK: - Private Properties
-    private let allCities: [CityModel] = [
-        CityModel(id: UUID(), title: "Москва"),
-        CityModel(id: UUID(), title: "Санкт Петербург"),
-        CityModel(id: UUID(), title: "Сочи"),
-        CityModel(id: UUID(), title: "Горный воздух"),
-        CityModel(id: UUID(), title: "Краснодар"),
-        CityModel(id: UUID(), title: "Казань"),
-        CityModel(id: UUID(), title: "Омск")
-    ]
-    
-    private var cancellables = Set<AnyCancellable>()
-    
-    // MARK: - Init
-    init() {
-        filteredCities = allCities
-        setupSearchBinding()
+    var filteredCities: [CityModel] {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return cities }
+        return cities.filter { $0.title.localizedCaseInsensitiveContains(query) }
     }
     
-    // MARK: - Private Methods
-    private func setupSearchBinding() {
-        $searchText
-            .removeDuplicates()
-            .map { [weak self] query -> [CityModel] in
-                guard let self else { return [] }
-                let trimmedQuery = query.trimmingCharacters(in: .whitespacesAndNewlines)
-                if trimmedQuery.isEmpty {
-                    return self.allCities
-                }
-                return self.allCities.filter {
-                    $0.title.localizedCaseInsensitiveContains(trimmedQuery)
-                }
-            }
-            .assign(to: \.filteredCities, on: self)
-            .store(in: &cancellables)
+    func loadCities() async {
+        guard cities.isEmpty else { return }
+        isLoading = true
+        networkError = nil
+        
+        do {
+            cities = try await NetworkClient.shared.fetchCities()
+        } catch is CancellationError {
+        } catch {
+            networkError = error.asNetworkErrorType
+        }
+        
+        isLoading = false
     }
 }
-

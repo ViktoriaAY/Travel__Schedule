@@ -35,6 +35,9 @@ struct CarrierInfoView: View {
         .background(Color.ypWhite)
         .networkErrorOverlay(viewModel.networkError)
         .loadingOverlay(viewModel.isLoading)
+        .task {
+            await viewModel.loadCarrierDetails()
+        }
         .navigationTitle("Информация о перевозчике")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
@@ -57,7 +60,22 @@ struct CarrierInfoView: View {
             RoundedRectangle(cornerRadius: 24)
                 .fill(Color.ypWhiteUniversal)
             
-            if UIImage(named: viewModel.carrier.logoName) != nil {
+            if let logoURL = viewModel.carrier.logoURL {
+                AsyncImage(url: logoURL) { phase in
+                    if let image = phase.image {
+                        image
+                            .resizable()
+                            .scaledToFit()
+                            .frame(height: 104)
+                    } else {
+                        Image(systemImage: .tramFill)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(height: 64)
+                            .foregroundStyle(Color.ypBlue)
+                    }
+                }
+            } else if UIImage(named: viewModel.carrier.logoName) != nil {
                 Image(viewModel.carrier.logoName)
                     .resizable()
                     .scaledToFit()

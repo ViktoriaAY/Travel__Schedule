@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum NetworkErrorType: Equatable {
+enum NetworkErrorType: Equatable, Sendable {
     case noInternet
     case serverError
     
